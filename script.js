@@ -111,15 +111,15 @@ function showQuestion() {
     answersContainer.appendChild(button);    
   });
 }
-function selectAnswer(e){
+function selectAnswer(event){
   if(answersDisabled) return ;
   answersDisabled = true;
 
-  const selectedButton = e.target;
+  const selectedButton = event.target;
   const isCorrect = selectedButton.dataset.correct === "true";
 
   Array.from(answersContainer.children).forEach(button => {
-    if (button.dataset === "true") {
+    if (button.dataset.correct === "true") {
       button.classList.add("correct");
     } else if (button === selectedButton) {
       button.classList.add("incorrect");
