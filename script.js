@@ -1,0 +1,169 @@
+// Eléments DOM
+const startScreen =document.getElementById("start-screen");
+const quizScreen =document.getElementById("quiz-screen");
+const resultScreen =document.getElementById("result-screen");
+const startButton =document.getElementById("start-btn");
+const questionText =document.getElementById("question-text");
+const answersContainer =document.getElementById("answers-container");
+const CurrentQuestionSpan =document.getElementById("current-question");
+const totalQuestionSpan =document.getElementById("total-questions");
+const scoreSpan =document.getElementById("score");
+const finalScoreSpan =document.getElementById("final-score");
+const maxScoreSpan =document.getElementById("max-score");
+const resultMessage =document.getElementById("result-message");
+const restartButton =document.getElementById("restart-btn");
+const progressBar =document.getElementById("progress");
+
+
+const quizQuestions = [
+  {
+    question: "Quelle est la capitale de la France?",
+    answers: [
+      { text: "London", correct: false },
+      { text: "Berlin", correct: false },
+      { text: "Paris", correct: true },
+      { text: "Madrid", correct: false },
+    ],
+  },
+  {
+    question: "Quelle planète est surnommée la planète rouge ?",
+    answers: [
+      { text: "Venus", correct: false },
+      { text: "Mars", correct: true },
+      { text: "Jupiter", correct: false },
+      { text: "Saturne", correct: false },
+    ],
+  },
+  {
+    question: "Quelle est l'océan le plus large de la Terre?",
+    answers: [
+      { text: "Océan Atlantique", correct: false },
+      { text: "Océan Indien", correct: false },
+      { text: "Océan Pacifique", correct: false },
+      { text: "Océan Arctique", correct: true },
+    ],
+  },
+  {
+    question: "Lequel n'est pas un langage de programmation?",
+    answers: [
+      { text: "Java", correct: false },
+      { text: "Python", correct: false },
+      { text: "Banana", correct: true },
+      { text: "JavaScript", correct: false },
+    ],
+  },
+  {
+    question: "Quelle est le symbole chimique de l'or?",
+    answers: [
+      { text: "Go", correct: false },
+      { text: "Gd", correct: false },
+      { text: "Au", correct: true },
+      { text: "Ag", correct: false },
+    ],
+  },
+];
+
+let currentQuestionIndex = 0;
+let score = 0;
+let answersDisabled = false;
+
+totalQuestionSpan.textContent = quizQuestions.length;
+maxScoreSpan.textContent = quizQuestions.length;
+
+
+startButton.addEventListener("click",startQuiz);
+
+restartButton.addEventListener("click",restartQuiz);
+
+function startQuiz() {
+    console.log("Vous avez cliqué sur le bouton");
+    scoreSpan.textContent = 0;
+    currentQuestionIndex = 0;
+
+    startScreen.classList.remove("active");
+    quizScreen.classList.add("active");
+
+    showQuestion();
+
+}
+
+function showQuestion() {
+  answersDisabled = false;
+
+  const currentQuestion = quizQuestions[currentQuestionIndex];
+  CurrentQuestionSpan.textContent = currentQuestionIndex + 1;
+
+  const progressPercent = (currentQuestionIndex/quizQuestions.length)*100 ;
+  progressBar.style.width = progressPercent + "%";
+
+  questionText.textContent = currentQuestion.question;
+
+  answersContainer.innerHTML="";
+  currentQuestion.answers.forEach(answer => {
+    const button = document.createElement("button");
+    button.textContent = answer.text;
+    button.classList.add("answer-btn");
+
+    button.dataset.correct = answer.correct;
+    
+    button.addEventListener("click", selectAnswer);
+
+    answersContainer.appendChild(button);    
+  });
+}
+function selectAnswer(e){
+  if(answersDisabled) return ;
+  answersDisabled = true;
+
+  const selectedButton = e.target;
+  const isCorrect = selectedButton.dataset.correct === "true";
+
+  Array.from(answersContainer.children).forEach(button => {
+    if (button.dataset === "true") {
+      button.classList.add("correct");
+    } else if (button === selectedButton) {
+      button.classList.add("incorrect");
+    }
+  })
+
+  if(isCorrect) {
+    score++
+    scoreSpan.textContent = score
+  }
+
+  setTimeout(() => {
+    currentQuestionIndex++;
+
+    if(currentQuestionIndex < quizQuestions.length) {
+      showQuestion();
+    } else {
+      showResults();
+    }
+  }, 1000)
+}
+function showResults() {
+  quizScreen.classList.remove("active");
+  resultScreen.classList.add("active");
+
+  finalScoreSpan.textContent = score;
+
+  const percentage = (score/quizQuestions.length) * 100;
+
+  if (percentage === 100) {
+    resultMessage.textContent = "Parfait tu es un génie!";
+  } else if (percentage >= 80) {
+    resultMessage.textContent = "Beau boulot, tu très cultivé!";
+  }else if (percentage >= 60) {
+    resultMessage.textContent = "C'est bien, continue comme ça!";
+  }else if (percentage >= 40) {
+    resultMessage.textContent = "Beau boulot, tu très cultivé!";
+  }
+
+}
+
+function restartQuiz() {
+    resultScreen.classList.remove("active");
+
+    startQuiz();
+}
+

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeu Quiz</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="screen active" id="start-screen">
+        <div class="header-container">
+          <h1>Moment Quiz</h1>
+
+          <p>
+            Bienvenue à ce quiz créé par Jacques COMADAN tester vos
+            connaissances
+          </p>
+
+          <button id="start-btn">Commencer</button>
+        </div>
+      </div>
+      <div class="screen" id="quiz-screen">
+        <div class="question-header">
+          <div class="question-text">
+            <h2 id="question-text">Question</h2>
+          </div>
+
+          <div class="quiz-info">
+            <p>
+              Question <span id="current-question">1</span> sur <span id ="total-questions">5</span>
+            </p>
+
+            <p>Score: <span id="score">0</span></p>
+          </div>
+        </div>
+
+        <div class="answers-container" id="answers-container">
+          <!-- Cette partie contiendra les choix-->
+        </div>
+
+        <div class="progres-bar">
+          <div id="progress" class="progress"></div>
+        </div>
+      </div>
+      <div   class="screen" class="result-screen" id="result-screen">
+        <h2>Résultat du Quiz</h2>
+        <div class="result">
+          <p>
+            Vous avez réussi <span id="final-score"></span> sur
+            <span id="max-score"></span>
+          </p>
+          <div id="result-message"></div>
+        </div>
+        <button id="restart-btn">Recommencer</button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
